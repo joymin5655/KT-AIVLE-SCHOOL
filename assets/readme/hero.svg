@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-label="바른자세 지킴이 — MediaPipe 포즈 랜드마크가 스트레칭 동작을 인식하는 애니메이션">
+  <style>
+    .bone   { stroke:#2196f3; stroke-width:5; stroke-linecap:round; fill:none; }
+    .joint  { fill:#39ffb0; }
+    .joint-sm { fill:#39ffb0; opacity:.85; }
+    .head   { fill:#0e1c33; stroke:#2196f3; stroke-width:4; }
+    .ink    { fill:#eaf2ff; }
+    .sub    { fill:#8fb4e0; font:600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:.14em; }
+    .tag    { fill:#6f93c4; font:400 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .micro  { fill:#4d6f9c; font:400 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:.06em; }
+    .hud    { fill:#4d6f9c; font:600 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:.08em; }
+    .bignum { fill:#39ffb0; font:700 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .torso     { transform-origin: 185px 185px; animation: torsoLean 7s ease-in-out infinite; }
+    .armL-up   { transform-origin: 155px 90px;  animation: armLUp 7s ease-in-out infinite; }
+    .armL-lo   { transform-origin: 155px 140px; animation: armLLo 7s ease-in-out infinite; }
+    .armR-up   { transform-origin: 215px 90px;  animation: armRUp 7s ease-in-out infinite; }
+    .armR-lo   { transform-origin: 215px 140px; animation: armRLo 7s ease-in-out infinite; }
+    .gaugeArc  { animation: gaugeFill 7s ease-in-out infinite; }
+    .scanline  { animation: scan 4.5s linear infinite; }
+    .livedot   { animation: livePulse 1.8s ease-in-out infinite; }
+    .num1      { animation: num1Cycle 7s ease-in-out infinite; }
+    .num2      { animation: num2Cycle 7s ease-in-out infinite; }
+    .num3      { animation: num3Cycle 7s ease-in-out infinite; }
+
+    @keyframes torsoLean {
+      0%   { transform: rotate(0deg); }
+      35%  { transform: rotate(-6deg); }
+      55%  { transform: rotate(-6deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes armLUp {
+      0%   { transform: rotate(20deg); }
+      35%  { transform: rotate(165deg); }
+      55%  { transform: rotate(165deg); }
+      100% { transform: rotate(20deg); }
+    }
+    @keyframes armLLo {
+      0%   { transform: rotate(30deg); }
+      35%  { transform: rotate(0deg); }
+      55%  { transform: rotate(0deg); }
+      100% { transform: rotate(30deg); }
+    }
+    @keyframes armRUp {
+      0%   { transform: rotate(-20deg); }
+      35%  { transform: rotate(-165deg); }
+      55%  { transform: rotate(-165deg); }
+      100% { transform: rotate(-20deg); }
+    }
+    @keyframes armRLo {
+      0%   { transform: rotate(-30deg); }
+      35%  { transform: rotate(0deg); }
+      55%  { transform: rotate(0deg); }
+      100% { transform: rotate(-30deg); }
+    }
+    @keyframes gaugeFill {
+      0%   { stroke-dashoffset: 100.5; }
+      35%  { stroke-dashoffset: 0; }
+      55%  { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 100.5; }
+    }
+    @keyframes scan {
+      0%   { transform: translateY(0px); opacity:.05; }
+      10%  { opacity:.3; }
+      50%  { opacity:.3; }
+      90%  { opacity:.05; }
+      100% { transform: translateY(228px); opacity:.05; }
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity:.4; }
+      50%      { opacity:1; }
+    }
+    @keyframes num1Cycle {
+      0%   { opacity:1; } 30% { opacity:1; } 33% { opacity:0; }
+      96%  { opacity:0; } 100% { opacity:1; }
+    }
+    @keyframes num2Cycle {
+      0%  { opacity:0; } 30% { opacity:0; } 33% { opacity:1; }
+      63% { opacity:1; } 66% { opacity:0; } 100% { opacity:0; }
+    }
+    @keyframes num3Cycle {
+      0%  { opacity:0; } 63% { opacity:0; } 66% { opacity:1; }
+      96% { opacity:1; } 100% { opacity:0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .armL-up { transform: rotate(165deg); }
+      .armL-lo { transform: rotate(0deg); }
+      .armR-up { transform: rotate(-165deg); }
+      .armR-lo { transform: rotate(0deg); }
+      .torso   { transform: rotate(-6deg); }
+      .gaugeArc{ stroke-dashoffset: 0; }
+      .num2, .num3 { opacity:0; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1220"/>
+      <stop offset="1" stop-color="#0e1c33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2196f3" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#2196f3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" opacity=".05"/>
+    </pattern>
+    <clipPath id="frameClip"><rect x="26" y="24" width="318" height="252" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="920" height="300" rx="18" fill="url(#bg)"/>
+  <rect width="920" height="300" rx="18" fill="url(#grid)"/>
+
+  <!-- viewfinder frame around the skeleton stage -->
+  <g clip-path="url(#frameClip)">
+    <ellipse cx="185" cy="150" rx="150" ry="130" fill="url(#glow)"/>
+    <rect class="scanline" x="26" y="24" width="318" height="2" fill="#39ffb0"/>
+  </g>
+  <g stroke="#2196f3" stroke-width="2.5" fill="none" opacity=".55">
+    <path d="M26 42V24h18"/>
+    <path d="M326 24h18v18"/>
+    <path d="M344 258v18h-18"/>
+    <path d="M44 276H26v-18"/>
+  </g>
+
+  <!-- LIVE indicator -->
+  <g transform="translate(40,40)">
+    <circle class="livedot" cx="0" cy="0" r="4" fill="#ff5a5a"/>
+    <text class="hud" x="10" y="4">LIVE</text>
+  </g>
+
+  <!-- angle gauge HUD -->
+  <g transform="translate(322,50)">
+    <circle r="16" fill="none" stroke="#1c3868" stroke-width="4"/>
+    <circle class="gaugeArc" r="16" fill="none" stroke="#39ffb0" stroke-width="4"
+            stroke-dasharray="100.5" stroke-dashoffset="100.5" stroke-linecap="round"
+            transform="rotate(-90)"/>
+    <text class="hud" x="0" y="30" text-anchor="middle">ANGLE</text>
+  </g>
+
+  <!-- rep counter HUD -->
+  <g transform="translate(34,240)">
+    <rect width="58" height="30" rx="5" fill="#0e1c33" stroke="#1c3868" stroke-width="1.5"/>
+    <text class="hud" x="8" y="12">REP</text>
+    <g transform="translate(41,24)" text-anchor="middle">
+      <text class="bignum num1" x="0" y="0">1</text>
+      <text class="bignum num2" x="0" y="0">2</text>
+      <text class="bignum num3" x="0" y="0">3</text>
+    </g>
+  </g>
+
+  <!-- ============ skeleton rig ============ -->
+  <g>
+    <!-- legs (static — feet stay planted) -->
+    <g class="bone">
+      <line x1="172" y1="185" x2="168" y2="228"/>
+      <line x1="168" y1="228" x2="165" y2="268"/>
+      <line x1="198" y1="185" x2="202" y2="228"/>
+      <line x1="202" y1="228" x2="205" y2="268"/>
+      <line x1="150" y1="270" x2="167" y2="270"/>
+      <line x1="203" y1="270" x2="220" y2="270"/>
+    </g>
+    <circle class="joint" cx="172" cy="185" r="5"/>
+    <circle class="joint" cx="198" cy="185" r="5"/>
+    <circle class="joint" cx="168" cy="228" r="5"/>
+    <circle class="joint" cx="202" cy="228" r="5"/>
+    <circle class="joint" cx="165" cy="268" r="4"/>
+    <circle class="joint" cx="205" cy="268" r="4"/>
+
+    <!-- torso + head + arms (rotates as a rig) -->
+    <g class="torso">
+      <line class="bone" x1="185" y1="185" x2="185" y2="90"/>
+      <line class="bone" x1="185" y1="90" x2="185" y2="81"/>
+      <line class="bone" x1="155" y1="90" x2="215" y2="90"/>
+      <circle class="head" cx="185" cy="64" r="17"/>
+      <circle class="joint-sm" cx="178" cy="60" r="2"/>
+      <circle class="joint-sm" cx="192" cy="60" r="2"/>
+      <circle class="joint-sm" cx="168" cy="66" r="2.5"/>
+      <circle class="joint-sm" cx="202" cy="66" r="2.5"/>
+      <circle class="joint" cx="185" cy="185" r="5"/>
+      <circle class="joint" cx="155" cy="90" r="5"/>
+      <circle class="joint" cx="215" cy="90" r="5"/>
+
+      <!-- left arm -->
+      <g class="armL-up">
+        <line class="bone" x1="155" y1="90" x2="155" y2="140"/>
+        <circle class="joint" cx="155" cy="140" r="4.5"/>
+        <g class="armL-lo">
+          <line class="bone" x1="155" y1="140" x2="155" y2="190"/>
+          <circle class="joint" cx="155" cy="190" r="5.5"/>
+        </g>
+      </g>
+
+      <!-- right arm -->
+      <g class="armR-up">
+        <line class="bone" x1="215" y1="90" x2="215" y2="140"/>
+        <circle class="joint" cx="215" cy="140" r="4.5"/>
+        <g class="armR-lo">
+          <line class="bone" x1="215" y1="140" x2="215" y2="190"/>
+          <circle class="joint" cx="215" cy="190" r="5.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <text class="micro" x="34" y="292">WEBCAM · MEDIAPIPE POSE · BROWSER-ONLY</text>
+
+  <!-- ============ wordmark ============ -->
+  <g transform="translate(392,124)" class="ink">
+    <path transform="translate(0.00,0) scale(0.049383,-0.049383)" d="M727 812H609V-79H727V379H854V476H727ZM484 141V742H367V526H178V740H62V141ZM367 233H178V434H367Z"/>
+    <path transform="translate(42.72,0) scale(0.049383,-0.049383)" d="M835 230V323H30V230ZM746 383V471H253V540H727V777H134V690H609V624H136V383ZM742 -55V37H249V182H133V-55Z"/>
+    <path transform="translate(85.43,0) scale(0.049383,-0.049383)" d="M568 213C434 287 348 414 348 602V625H522V721H47V625H227V601C227 414 149 277 1 196L73 109C177 160 267 279 289 370C315 284 421 169 503 128ZM727 812H610V-79H727V372H854V469H727Z"/>
+    <path transform="translate(128.15,0) scale(0.049383,-0.049383)" d="M788 -79V812H677V-79ZM610 -38V795H501V505H381V410H501V-38ZM480 221C372 286 307 421 307 594V726H195V593C195 403 121 269 8 196L77 116C160 166 227 258 252 351C275 263 355 174 414 138Z"/>
+    <path transform="translate(195.56,0) scale(0.049383,-0.049383)" d="M587 224C453 293 368 417 368 605V628H540V721H67V628H245V604C245 417 172 279 22 199L92 112C196 163 286 282 307 372C334 286 443 173 522 133ZM767 -79V812H650V-79Z"/>
+    <path transform="translate(238.27,0) scale(0.049383,-0.049383)" d="M768 -68V260H181V-68ZM508 753H94V656H382C378 636 372 616 365 598L54 575L74 481L307 506C243 432 147 383 50 358L106 266C340 334 507 512 508 753ZM768 306V812H650V306ZM650 23H299V171H650Z"/>
+    <path transform="translate(280.99,0) scale(0.049383,-0.049383)" d="M766 -79V812H650V-79ZM55 432C55 245 140 115 285 115C431 115 516 246 516 432C516 620 431 751 285 751C140 751 55 620 55 432ZM404 432C404 292 354 209 285 209C218 209 169 292 169 432C169 573 218 657 285 657C354 657 404 573 404 432Z"/>
+  </g>
+
+  <text class="sub" x="393" y="153">POSTURE KEEPER</text>
+  <line x1="393" y1="168" x2="860" y2="168" stroke="#1c3868" stroke-width="1.5"/>
+  <text class="tag" x="393" y="196">웹캠 → MediaPipe 관절 인식 → XGBoost 자세 분류 → 알림</text>
+  <text class="tag" x="393" y="220">나쁜 자세 1분 지속 시 자동 감지</text>
+  <text class="micro" x="393" y="256">영상은 브라우저 밖으로 전송되지 않습니다 (온디바이스 추론)</text>
+  <text class="micro" x="393" y="278" opacity=".7">KT AIVLE School 4기 · Team 10</text>
+</svg>

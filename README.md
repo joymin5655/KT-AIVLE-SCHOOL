@@ -1,5 +1,9 @@
 # 바른자세 지킴이 · Posture Keeper
 
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="바른자세 지킴이 — MediaPipe 포즈 랜드마크가 스트레칭 동작을 인식하는 애니메이션" width="920">
+</p>
+
 [![라이브 데모](https://img.shields.io/badge/▶_라이브_데모-바로_체험-5fb0d9?style=for-the-badge)](https://joymin5655.github.io/KT-AIVLE-SCHOOL/dashboard/live/)
 [![설계도](https://img.shields.io/badge/설계도-시스템_구조-0b2545?style=for-the-badge)](https://joymin5655.github.io/KT-AIVLE-SCHOOL/)
 
@@ -55,11 +59,12 @@
 
 자세 판별의 핵심 흐름은 간단합니다:
 
-```
-📷 웹캠  →  🦴 몸의 관절 위치 추출 (MediaPipe)
-         →  📐 관절 간 거리·각도로 특징 201개 계산
-         →  🤖 XGBoost 모델이 자세 5종 분류
-         →  🔔 나쁜 자세 1분↑ 이면 알림
+```mermaid
+flowchart LR
+    A["📷 웹캠"] --> B["🦴 몸의 관절 위치 추출<br/>(MediaPipe)"]
+    B --> C["📐 관절 간 거리·각도로<br/>특징 201개 계산"]
+    C --> D["🤖 XGBoost 모델이<br/>자세 5종 분류"]
+    D --> E["🔔 나쁜 자세 1분↑<br/>이면 알림"]
 ```
 
 - 자세 분류 클래스: `0` 바른 자세 · `1~4` 나쁜 자세 유형 · `-1` 사람 없음
