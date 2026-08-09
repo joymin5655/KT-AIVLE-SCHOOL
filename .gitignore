@@ -89,3 +89,6 @@ node_modules/
 chroma.sqlite3
 /chroma/
 .agent/
+
+# Django runtime media uploads
+src/backend/media/
