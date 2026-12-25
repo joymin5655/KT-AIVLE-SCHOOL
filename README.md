@@ -8,7 +8,7 @@
 [![설계도](https://img.shields.io/badge/설계도-시스템_구조-0b2545?style=for-the-badge)](https://joymin5655.github.io/KT-AIVLE-SCHOOL/)
 
 > **웹캠만으로 내 자세를 실시간 감시하고, 나쁜 자세가 오래 지속되면 알려주는 AI 헬스케어 웹 서비스.**
-> KT AIVLE School **4기** (수도권 AI 4반) · **Team 10** · 미니프로젝트 (2024.09 – 2024.10)
+> KT AIVLE School **4기** (수도권 AI 4반) · **Team 10** · 빅프로젝트 (2023.12 – 2024.01)
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?style=flat-square&logo=python)
 ![Django](https://img.shields.io/badge/Django-4.2.7-092e20?style=flat-square&logo=django)
@@ -186,6 +186,6 @@ python manage.py runserver        # http://localhost:8000
 ## 📄 출처 · 라이선스
 
 - 원본 팀 저장소 [`sbchae11/team10`](https://github.com/sbchae11/team10)을 팀원이었던 조용민이 개인 아카이브(`joymin5655/KT-AIVLE-SCHOOL`)로 가져온 것입니다.
-- KT AIVLE School 교육용 미니프로젝트이며 학습·포트폴리오 목적입니다. 상업적 사용·무단 재배포·저작자 사칭은 금지합니다.
+- KT AIVLE School 교육용 빅프로젝트이며 학습·포트폴리오 목적입니다. 상업적 사용·무단 재배포·저작자 사칭은 금지합니다.
 
 <p align="center"><sub>© 2024 Posture Keeper · Team 10 · KT AIVLE School 4기</sub></p>
